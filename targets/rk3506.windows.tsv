@@ -1,0 +1,18 @@
+# rk3506 MMIO windows for MmioXref — base<TAB>size<TAB>name
+# Sourced from optee_os plat-rockchip platform_config.h (active rk3506
+# block) + the R1 diff campaign (PMU-SGRF hit at 0xff288018). The
+# firewall/security blocks are the R1 prime suspects (taxonomy B1/B2);
+# CRU and the GRFs are included because klogg (OP-TEE PR #6954) noted the
+# hidden gating bits on RK356x are "scattered across PMU, CRU".
+#
+# base        size      name
+0xff5f0000    0x10000   FW_DDR
+0xff210000    0x10000   SGRF
+0xff280000    0x10000   PMU
+0xff288000    0x10000   PMU_SGRF
+0xff840000    0x10000   GRF_CORE
+0xff000000    0x10000   GRF
+0xff9a0000    0x10000   CRU
+0xff580000    0x10000   GIC
+0xfff80000    0x10000   IRAM
+0xff0a0000    0x10000   UART0

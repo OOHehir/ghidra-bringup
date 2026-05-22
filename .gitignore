@@ -1,0 +1,6 @@
+# Heavy runtime + analysis artifacts — never committed.
+.runtime/
+out/
+*.gpr
+*.rep
+*.lock
