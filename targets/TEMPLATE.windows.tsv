@@ -1,0 +1,23 @@
+# <soc> MMIO windows for MmioXref — base<TAB>size<TAB>name
+#
+# One row per peripheral/security block you want MmioXref to attribute
+# writes to. Columns are TAB-separated:
+#   base   hex absolute MMIO base address (literal as it appears in the image)
+#   size   hex window size (0x10000 is a safe default per peripheral)
+#   name   short label printed in the xref output
+#
+# Sourcing tips:
+#   - Pull bases from the vendor TRM, the device tree, or an existing
+#     platform port (e.g. OP-TEE plat-* platform_config.h, U-Boot, BSP).
+#   - Prioritize firewall / security / GRF / CRU / PMU blocks first —
+#     those are the usual bring-up suspects for gating and access control.
+#   - Keep comments above explaining where each base came from; future-you
+#     will want the provenance.
+#
+# Then run:
+#   ./re.sh run MmioXref targets/<soc>.windows.tsv out/mmio.tsv --name blob.bin
+#
+# See targets/rk3506.windows.tsv for a filled-in worked example.
+#
+# base        size      name
+0x00000000    0x10000   EXAMPLE_BLOCK
